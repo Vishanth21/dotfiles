@@ -53,4 +53,8 @@ require("lazy").setup({
       },
     },
   },
+  dev = {
+    path = "/mnt/data/programming/dev/",
+    fallback = true
+  },
 })

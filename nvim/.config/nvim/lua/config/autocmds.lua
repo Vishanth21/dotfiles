@@ -42,4 +42,4 @@ vim.api.nvim_create_autocmd({ "FocusLost", "BufLeave" }, {
   end,
 })
 
-vim.keymap.set("n", "<leader>cp", "<cmd>CPSubmit<cr>", { desc = "Submit CP Problem" })
+vim.keymap.set("n", "<leader>cp", "<cmd>AC<cr>", { desc = "Submit CP Problem" })

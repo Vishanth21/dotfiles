@@ -9,7 +9,7 @@
     "de",
     "wm",
     "wmtheme",
-    "localip",
+    // "localip",
     "break",
     "theme",
     "icons",
@@ -30,7 +30,7 @@
     "battery",
     "poweradapter",
     "uptime",
-    "weather",
+    // "weather",
     "break",
     "colors"
   ]

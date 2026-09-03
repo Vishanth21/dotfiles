@@ -12,6 +12,7 @@
 "(?i).*zed.*" = "Zed"
 "(?i).*ghidra.*" = "ghidra"
 "Spotube" = "music"
+"jetbrains*" = "Android Studio"
 
 [icons]
 Zen = "󰈹"       

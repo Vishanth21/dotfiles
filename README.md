@@ -66,7 +66,8 @@ To deploy these configurations on a new machine:
 
 ## TODO
 - [ ] Add an automated installation/setup script.
-- [ ] Add screenshots.
+- [ ] Add screenshots and wallpaper.
+- [ ] Manage and stow systemd user services/daemons.
 
 ---
 

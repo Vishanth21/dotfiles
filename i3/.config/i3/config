@@ -18,12 +18,11 @@ client.unfocused        #343746 #343746 #F8F8F2 #21222C #21222C
 
 # --- Autostart (Run Once) ---
 exec --no-startup-id dex --autostart --environment i3
-exec --no-startup-id xss-lock --transfer-sleep-lock -- lock --nofork
+exec --no-startup-id xss-lock --transfer-sleep-lock -- lock
 exec --no-startup-id xrandr --dpi 96
-exec --no-startup-id redshift -O 2000
-exec --no-startup-id /usr/lib/mate-polkit/polkit-mate-authentication-agent-1
+exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 exec --no-startup-id snixembed --fork
-exec --no-startup-id safeeyes
+exec --no-startup-id redshift
 exec --no-startup-id /usr/bin/gnome-keyring-daemon --start --components=pkcs11,secrets,ssh
 exec --no-startup-id dbus-update-activation-environment --systemd DISPLAY XAUTHORITY
 exec --no-startup-id picom --vsync --backend glx
@@ -31,9 +30,11 @@ exec --no-startup-id autotiling
 exec --no-startup-id dunst
 exec --no-startup-id greenclip daemon
 exec --no-startup-id battery_listener
+exec --no-startup-id blueman-applet
+exec --no-startup-id zen-browser
 
 # --- Autostart (On Reload) ---
-exec_always --no-startup-id feh --no-fehbg --bg-fill $HOME/Pictures/wallpapers/background.png
+exec_always --no-startup-id feh --no-fehbg --bg-fill $HOME/Pictures/wallpapers/background.webp
 exec_always --no-startup-id $HOME/.config/polybar/launch.sh
 exec_always --no-startup-id libinput-gestures-setup restart
 exec_always --no-startup-id "killall -q i3wsr; i3wsr"
@@ -43,9 +44,6 @@ bindsym XF86AudioRaiseVolume exec --no-startup-id volume_control -s +5 -m 125 &&
 bindsym XF86AudioLowerVolume exec --no-startup-id volume_control -s -5 -m 125 && volume_level
 bindsym XF86AudioMute        exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && volume_mute
 bindsym XF86AudioMicMute     exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && microphone_mute
-
-bindsym $mod+XF86AudioRaiseVolume exec --no-startup-id "killall -q redshift; redshift -O 2000"
-bindsym $mod+XF86AudioLowerVolume exec --no-startup-id redshift -x
 
 bindsym XF86MonBrightnessUp   exec --no-startup-id brightness_control -s +2 && brightness_level
 bindsym XF86MonBrightnessDown exec --no-startup-id brightness_control -s -2 && brightness_level
@@ -77,7 +75,7 @@ bindsym ctrl+F4 exec --no-startup-id killall picom
 
 # --- System Commands ---
 bindsym $mod+q          kill
-bindsym $mod+i          exec lock
+bindsym $mod+i          exec --no-startup-id lock
 bindsym $mod+x          exec --no-startup-id rofi-powermenu
 bindsym $mod+Shift+z    exec --no-startup-id systemctl suspend
 bindsym $mod+Shift+c    reload
@@ -214,6 +212,5 @@ bar {
 # --- Window Rules ---
 for_window [class="Qalculate-gtk"] floating enable, sticky enable
 for_window [class="Firefox" title="Picture-in-Picture"] floating enable, sticky enable
-for_window [class="mpv"] floating enable, resize set 800 450, move position center
 for_window [class="Pomotroid"] floating enable, resize set 350 500, move position right
 for_window [class="nmtui-float"] floating enable, resize set 600 400, move position center

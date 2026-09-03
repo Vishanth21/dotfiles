@@ -27,3 +27,4 @@ if status is-login
         exec startx
     end
 end
+set -x ANDROID_AVD_HOME /mnt/data/android_avd
