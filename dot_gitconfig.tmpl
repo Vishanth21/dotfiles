@@ -1,0 +1,14 @@
+[user]
+	email = 81638898+Vishanth21@users.noreply.github.com
+	name = Vishanth
+  signingkey = {{ .chezmoi.homeDir }}/.ssh/id_ed25519.pub
+[core]
+	editor = nvim -f
+[credential]
+	helper = /usr/lib/git-core/git-credential-libsecret
+[gpg]
+	format = ssh
+[commit]
+	gpgsign = true
+[push]
+	autoSetupRemote = true
