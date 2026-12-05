@@ -12,5 +12,7 @@ if status is-interactive
     alias code vscodium
     alias wget 'aria2c -x 16 -s 16'
     alias xo xdg-open
+    alias bat 'command bat --paging=never'
+    alias b 'cd -'
     abbr --add --global c ' clear'
 end

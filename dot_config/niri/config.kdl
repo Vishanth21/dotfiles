@@ -29,9 +29,10 @@ input {
     }
 
     touchpad {
+        // off // toggle-touchpad
         tap
         natural-scroll
-        accel-speed 0.4
+        accel-speed 0.5
         accel-profile "adaptive"
     }
 
@@ -198,7 +199,8 @@ binds {
     Alt+F6                allow-when-locked=true { spawn "brightnessctl" "set" "+2%"; }
     Alt+F5                allow-when-locked=true { spawn "brightnessctl" "set" "2%-"; }
 
-    XF86TouchpadToggle { spawn "touchpad_toggle"; }
+    //XF86TouchpadToggle { spawn "touchpad_toggle"; }
+    Mod+Shift+T repeat=false { spawn "~/.config/niri/toggle-touchpad.sh"; }
     XF86ScreenSaver    { power-off-monitors; }
     XF86Calculator     { spawn "qalculate-gtk"; }
 
