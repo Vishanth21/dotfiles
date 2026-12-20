@@ -4,20 +4,18 @@
 
 screenshot-path "~/Pictures/screenshots/%Y-%m/Screenshot_%d_%H-%M-%S.png"
 
-// --- Autostart (Startup Daemons) ---
+// --- Autostart ---
 spawn-at-startup "noctalia"
-spawn-at-startup "xwayland-satellite"
-spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP" "XDG_SESSION_TYPE" "DISPLAY" "SSH_AUTH_SOCK"
+//spawn-at-startup "xwayland-satellite"
+//spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP" "XDG_SESSION_TYPE" "DISPLAY" "SSH_AUTH_SOCK"
 spawn-at-startup "wl-paste" "--watch" "cliphist" "store"
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
-spawn-at-startup "/usr/bin/gnome-keyring-daemon" "--start" "--components=pkcs11,secrets,ssh"
-spawn-at-startup "battery_listener"
+//spawn-at-startup "/usr/bin/gnome-keyring-daemon" "--start" "--components=pkcs11,secrets,ssh"
+spawn-at-startup "zen-browser"
 
 // --- Environment Variables ---
 environment {
     QT_QPA_PLATFORM "wayland;xcb"
-    ELECTRON_OZONE_PLATFORM_HINT "auto"
-    MOZ_ENABLE_WAYLAND "1"
     XCURSOR_THEME "Catppuccin-Mocha"
     XCURSOR_SIZE "24"
 }
@@ -88,6 +86,7 @@ window-rule {
     match app-id="wihotspot"
     match app-id=r#"^Pomotroid$"#
     match app-id=r#"^qalculate-gtk$"#
+    match app-id="org.keepassxc.KeePassXC"
     match title=r#"Picture-in-Picture"#
     open-floating true
     default-column-width { fixed 600; }
@@ -105,14 +104,20 @@ window-rule {
 }
 
 window-rule {
-    match app-id="^zen$"
-    match app-id="^nuvio$"
-    match app-id="^chromium$"
-    match app-id="^codium$"
+    match app-id="zen"
+    match app-id="nuvio"
+    match app-id="chromium"
+    match app-id="codium"
     match app-id="dev.noctalia.Noctalia"
+    match app-id="krita"
+    match app-id=r#"^libreoffice"#
     open-maximized true
 }
 
+window-rule {
+    match app-id=r#"^steam_app_"#
+    open-fullscreen true
+}
 
 // --- Keybindings ---
 binds {
@@ -217,7 +222,7 @@ binds {
     Mod+Shift+Z { spawn "systemctl" "suspend"; }
     Mod+Shift+E { quit; }
 
-    // --- Other (Noctalia) ---
+    // --- Other ---
     Mod+Alt+O { spawn "noctalia" "msg" "nightlight-force-toggle"; }
     Mod+F9    { spawn "obs-cli" "record" "toggle"; }
     Mod+F10   { spawn "obs-cli" "replay" "save"; }

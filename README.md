@@ -16,4 +16,4 @@ chezmoi diff                       # preview changes
 
 ## Encrypted files
 
-Place age identity at `~/.config/chezmoi/key.txt` before `chezmoi init`.
+Place age identity at `~/.config/chezmoi/key-pq.txt` before `chezmoi init`.
